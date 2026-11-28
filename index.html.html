@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discovery of the Neutron – The Catalyst Crew</title>
+<style>
+:root{--ink:#050a1c;--txt:#e6f0ff;--or:#ff8a4c;--bl:#35c3ff;--lb:#7fd6ff;--gr:#8aa0c0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#02040b;overflow:hidden;font-family:Segoe UI,system-ui,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;perspective:1800px}
+.slide{position:absolute;inset:0;padding:70px 90px;visibility:hidden;opacity:0;overflow:hidden;isolation:isolate}
+.slide::before{content:"";position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.4;background-image:radial-gradient(circle,rgba(127,214,255,.7) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,138,76,.5) 1px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,45px 60px;animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translate(90px,90px)}}
+.light{background:radial-gradient(ellipse at 20% 5%,#13296a 0,#08102b 55%,#040818 100%);color:var(--txt)}.dark{background:radial-gradient(ellipse at 85% 0,#2d1658 0,#0d0a2a 55%,#050414 100%);color:var(--txt)}
+.active{visibility:visible;opacity:1;z-index:2}.leave{visibility:visible;z-index:1;animation:out .6s forwards}
+.active[data-t=slide]{animation:sIn .8s cubic-bezier(.2,.8,.2,1)}
+.active[data-t=zoom]{animation:zIn .8s cubic-bezier(.2,.8,.2,1)}
+.active[data-t=flip]{animation:fIn .9s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%}
+@keyframes out{to{opacity:0;transform:scale(.96)}}
+@keyframes sIn{from{opacity:0;transform:translateX(calc(var(--d)*14%))}}
+@keyframes zIn{from{opacity:0;transform:scale(1.15)}}
+@keyframes fIn{from{opacity:0;transform:rotateY(calc(var(--d)*55deg)) translateX(calc(var(--d)*8%))}}
+.a{opacity:0}.active .a{animation:up .6s forwards;animation-delay:calc(var(--i)*.13s + .35s)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.tag{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.dark .tag{color:#e0a878}
+h1,h2{font-family:Segoe UI,system-ui,sans-serif;font-weight:700;line-height:1.12;text-shadow:0 0 26px rgba(53,195,255,.45)}
+h1{font-size:54px}h2{font-size:42px;margin-bottom:26px}
+h3{font-family:Georgia,serif;font-size:24px;color:var(--bl);margin:14px 0 6px}.dark h3{color:var(--lb)}
+p,li{font-size:21px;line-height:1.45;margin-bottom:10px}ul{padding-left:22px}
+.row{display:flex;gap:40px;height:calc(100% - 130px)}.txt{flex:1.2}.mod{flex:1;position:relative;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(53,195,255,.12),rgba(5,10,28,.55));border:1px solid rgba(53,195,255,.35);box-shadow:0 0 34px rgba(53,195,255,.18) inset,0 0 24px rgba(53,195,255,.12);cursor:grab}
+.mod canvas{width:100%;height:100%;display:block;border-radius:14px}
+.hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;opacity:.6}
+.big{font-family:Georgia,serif;font-size:30px;margin-top:18px}.or{color:var(--or)}.dark .or{color:#e0a878}
+.cols{display:flex;gap:36px}.cols>div{flex:1;border-top:3px solid var(--bl);padding:8px 16px 4px;background:rgba(53,195,255,.06);border-radius:0 0 12px 12px;box-shadow:0 -6px 18px -8px var(--bl)}
+.txt .cols{flex-direction:column;gap:12px}.txt .cols>div{padding:4px 14px}.txt .cols h3{margin:4px 0 2px;font-size:21px}.txt .cols p{font-size:17px;margin-bottom:4px}.txt .big{font-size:24px;margin-top:12px}[data-k='15'] .txt p{font-size:17px;margin-bottom:6px}
+.eq{font-family:Georgia,serif;font-size:30px;background:rgba(53,195,255,.12);border:1px solid rgba(53,195,255,.4);padding:12px 18px;border-radius:10px;margin:10px 0}
+.steps{display:flex;flex-direction:column;gap:5px;margin:4px 0 14px}.steps div{display:flex;align-items:center;gap:14px;text-align:left;font-size:17px;line-height:1.25}
+.steps b{flex:none;display:block;margin:0;width:34px;height:34px;line-height:30px;text-align:center;border:2px solid var(--lb);border-radius:50%;font-family:Georgia,serif;font-size:18px}
+.steps div:last-child b{background:#e0a878;color:var(--ink);border-color:#e0a878}
+.team{columns:2;font-size:18px;margin-top:26px}.team p{font-size:18px;margin-bottom:4px}
+.src{position:absolute;left:90px;bottom:26px;font-size:13px;opacity:.7}.src a{color:inherit}
+#bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,#35c3ff,#ff8a4c);box-shadow:0 0 12px #35c3ff;z-index:9;transition:width .5s}
+#nav{position:fixed;bottom:10px;right:14px;z-index:9;color:#fff;font-size:13px;opacity:.7}
+#nav button{background:none;border:1px solid #fff6;color:#fff;border-radius:6px;padding:3px 9px;margin-left:4px;cursor:pointer}
+</style></head><body>
+<div id="bar"></div><div id="stage"></div>
+<div id="nav"><span id="ct"></span><button onclick="go(i-1,-1)">‹</button><button onclick="go(i+1,1)">›</button><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">⛶</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const N=["Kanhaiya Deshmane – 202601210037","Amey Chavhan – 202601210039","Shrawani Kukde – 202601210038","Nancy Dhoot – 202601210043","Sahil Wadkar – 202601210047","Bhavika Dandwate – 202601210048"];
+const L="https://www.nobelprize.org/uploads/2018/06/chadwick-lecture.pdf";
+const src=(x)=>`<div class=src>Source: <a href="${L}" target=_blank>Chadwick, Nobel lecture, “The Neutron and Its Properties”</a>${x||""}</div>`;
+const S=[
+{c:'dark',t:'zoom',tag:'The Catalyst Crew',h:'Discovery of the Neutron: James Chadwick and the 1935 Nobel Prize',m:'atom',b:`<p class="a or" style="font-size:24px">Nobel Prize in Physics, 1935</p><div class="team a">${N.map(n=>`<p>${n}</p>`).join('')}</div>`,big:1},
+{c:'dark',t:'slide',tag:'The puzzle',h:'What could cross lead and knock protons out of wax?',m:'exp',b:`<ul><li class=a>An invisible, penetrating radiation challenged the accepted explanation.</li><li class=a>Its effect on wax offered a way to investigate what could not be seen.</li><li class=a>The story runs from a puzzling observation to a new particle.</li></ul>`},
+{c:'light',t:'flip',tag:'Presented by: Kanhaiya Deshmane',h:'Before 1932, the nucleus had a mass problem',m:'old',b:`<h3 class=a>The working model</h3><p class=a>Nuclei were described as protons plus electrons; nuclear electrons were invoked to reconcile mass with net positive charge.</p><h3 class=a>The unresolved difficulty</h3><p class=a>The model faced serious physical difficulties. In 1920 Rutherford proposed a neutral particle with mass near hydrogen.</p>`},
+{c:'light',t:'slide',tag:'Presented by: Kanhaiya Deshmane',h:'Compare the particles that make up an atom',m:'atom',b:`<p class=a><b style="font-size:26px">Proton</b> – <b class=or>positive charge</b>, in the nucleus</p><p class=a><b style="font-size:34px;color:var(--bl)">0</b> &nbsp;&nbsp;<b>Neutron</b> – no charge, in the nucleus</p><p class=a><b style="font-size:26px">Electron</b> – <b style="color:#7dffe0">negative charge</b>, outside the nucleus</p><p class=a>Orange = proton · Blue = neutron · Dark = electron</p>`},
+{c:'light',t:'zoom',tag:'Presented by: Amey Chavhan',h:'The beryllium radiation presented a new clue',m:'bomb',b:`<div class=cols><div class=a><h3>01 Bombardment</h3><p>Bothe and Becker directed alpha particles at beryllium.</p></div><div class=a><h3>02 Observation</h3><p>The target emitted radiation of remarkable penetrating power.</p></div><div class=a><h3>03 Interpretation</h3><p>It was initially read as gamma radiation.</p></div></div><p class="big a">Penetration was an important clue, but it did not identify the radiation.</p><p class=a style='font-size:15px'>3D: an alpha particle strikes a beryllium nucleus and penetrating radiation spreads out.</p>`},
+{c:'light',t:'slide',tag:'Presented by: Amey Chavhan',h:'The Joliot-Curies observed protons from paraffin',m:'wax',b:`<div class=cols><div class=a><h3>1 Radiation enters wax</h3><p>Hydrogen-rich paraffin is placed in the radiation.</p></div><div class=a><h3>2 Protons emerge</h3><p>Irène and Frédéric Joliot-Curie show fast protons are ejected.</p></div><div class=a><h3>3 Ionization increases</h3><p>The charged recoil protons make the effect detectable.</p></div></div><p class="big a">They interpreted the incident radiation as gamma rays.</p><p class=a style='font-size:15px'>3D: radiation knocks fast protons out of hydrogen-rich paraffin.</p>`},
+{c:'dark',t:'flip',tag:'Presented by: Shrawani Kukde',h:'Neutral radiation was difficult to detect directly',m:'trail',b:`<div class=cols><div class=a><h3>Direct signal is weak</h3><p>A neutral particle produces little direct ionization, so detection relies on its interactions with matter.</p></div><div class=a><h3>Penetration is ambiguous</h3><p>Gamma rays also penetrate matter; penetrating power alone cannot identify the radiation.</p></div></div><p class="big a or">Measure what the radiation sets in motion.</p><p class=a style='font-size:15px'>3D: top = neutral particle leaves no track; bottom = proton leaves an ionization trail.</p>`},
+{c:'light',t:'slide',tag:'Presented by: Shrawani Kukde',h:'Chadwick tested the radiation through its recoil effects',m:'exp',b:`<p class=a>Alpha source → beryllium → <b>neutral</b> radiation → paraffin → <b>charged</b> recoil protons → ionization detector.</p><p class=a>Drag the model to inspect it from any angle.</p><p class="big a">The proton, not the neutron, produces the detected ionization.</p>`},
+{c:'light',t:'zoom',tag:'Presented by: Nancy Dhoot',h:'Fast protons were a clue, not the whole proof',m:'cmp',b:`<div class=cols><div class=a><h3>Gamma-ray interpretation</h3><p>Explaining the recoils required unusually energetic photons.</p></div><div class=a><h3>Particle-collision alternative</h3><p>A massive neutral particle could transfer energy to a proton in a collision.</p></div></div><p class="big a">The next test had to compare recoils from different nuclei.</p><p class=a style='font-size:15px'>3D: top = a photon knocking out a proton; bottom = a massive neutral particle doing the same.</p>`},
+{c:'light',t:'slide',tag:'Presented by: Nancy Dhoot',h:'Hydrogen and nitrogen recoils revealed the mass',m:'col',b:`<p class=a>For an elastic collision, a target of mass M hit by a particle of mass m and speed v recoils at most at:</p><div class="eq a">v<sub>max</sub> = 2mv / (m + M)</div><p class=a>The hydrogen-to-nitrogen ratio of maximum recoil speeds cancels v, so m can be solved.</p><p class="big a">Result: m ≈ 1.0–1.2 × hydrogen mass</p><p class=a style="font-size:16px">Top row: H recoils fast. Bottom row: heavier N recoils slowly (schematic).</p>`},
+{c:'light',t:'flip',tag:'Presented by: Sahil Wadkar',h:'Why the gamma-ray explanation was challenged',m:'gam',b:`<div class=cols><div class=a><h3>Gamma-ray hypothesis</h3><p>Needed unusually energetic gamma rays (tens of MeV) for proton recoils, and still higher energies for nitrogen: the two were inconsistent.</p></div><div class=a><h3>Neutral-particle collision</h3><p>A neutral particle of near-proton mass transfers much of its energy in one collision. Hydrogen and nitrogen recoils fit the same mass.</p></div></div><p class="big a">Penetration alone did not prove a neutron; the combined recoil evidence did.</p><p class=a style='font-size:15px'>3D bars (schematic): orange/red = energies the gamma-ray idea needs for H and N recoils (inconsistent); blue = the single neutron mass that fits both.</p>`},
+{c:'dark',t:'zoom',tag:'Presented by: Sahil Wadkar',h:'The evidence pointed to a new particle',m:'exp',b:`<div class=steps><div class=a><b>1</b>Alpha particles bombard beryllium</div><div class=a><b>2</b>Beryllium emits penetrating radiation</div><div class=a><b>3</b>Radiation ejects protons from paraffin</div><div class=a><b>4</b>H and N recoils constrain the mass</div><div class=a><b>5</b>Neutral, with mass close to a proton’s</div><div class=a><b>6</b><strong>Chadwick identifies the neutron, 1932</strong></div></div><div class="eq a" style="color:var(--ink);background:#e0a878">⁹Be + ⁴He → ¹²C + n</div><p class="big a" style="font-size:22px">The neutron was inferred from its effects, not detected by direct ionization.</p>`},
+{c:'light',t:'slide',tag:'Presented by: Bhavika Dandwate',h:'How the neutron changed our understanding of the nucleus',m:'atom',b:`<h3 class=a>Modern nucleus</h3><p class=a>Protons (positive charge) and neutrons (0) form the nucleus. Neutrons add mass without charge, explaining isotopes.</p><h3 class=a>Electrons</h3><p class=a>Electrons (negative charge) occupy the region around the nucleus, not inside it.</p><p class="a or"><b>A neutral particle of roughly proton mass resolved the mass problem without invented charge.</b></p>`},
+{c:'light',t:'flip',tag:'Presented by: Bhavika Dandwate',h:'From experimental clue to scientific breakthrough',m:'tl',b:`<div class=cols><div class=a><h3>1930</h3><p>Bothe and Becker observe penetrating radiation from beryllium.</p></div><div class=a><h3>1932</h3><p>The Joliot-Curies observe energetic proton recoils.</p></div><div class=a><h3 class=or>1932</h3><p>Chadwick runs recoil experiments on hydrogen and nitrogen and interprets the evidence as a new neutral particle.</p></div></div><p class="big a">Earlier observations; Chadwick supplied the measurements behind the identification.</p>`},
+{c:'light',t:'zoom',tag:'Presented by: Shared team',h:'Why the discovery still matters',m:'chain',b:`<ul><li class=a>Neutrons’ role in nuclear fission research</li><li class=a>Nuclear reactors and nuclear energy</li><li class=a>Neutron scattering and analysis in materials research</li></ul><p class=a style="font-size:16px"><i>Later developments, built by later scientists.</i></p><div class=cols><div class=a><p>Discoveries emerge from examining unexpected results.</p></div><div class=a><p>Recoil evidence revealed a neutral, proton-mass particle.</p></div><div class=a><p>The neutron transformed nuclear science.</p></div></div><p class=a style='font-size:15px'>3D: a neutron splits a nucleus and frees more neutrons, a chain reaction (schematic).</p>`},
+{c:'light',t:'slide',tag:'References',h:'References and further reading',m:'refs',b:`<p class=a>Chadwick, Nobel biography – nobelprize.org/prizes/physics/1935/chadwick/biographical/</p><p class=a>Nobel lecture PDF – nobelprize.org/uploads/2018/06/chadwick-lecture.pdf</p><p class=a>Nobel Prize in Physics 1935 – nobelprize.org/prizes/physics/1935/summary/</p><p class=a>ORNL Neutron Sciences – ornl.gov/neutron-sciences/</p><p class=a>IAEA Materials Research – iaea.org/topics/materials-research</p><p class=a>IAEA, what is nuclear energy – iaea.org/newscenter/news/what-is-nuclear-energy-the-science-of-nuclear-power</p>`}
+];
+const st=document.getElementById('stage');
+S.forEach((s,k)=>{const d=document.createElement('section');d.className='slide '+s.c;d.dataset.t=s.t;d.dataset.k=k;
+const body=s.big?`<div class=row><div class=txt><div class=tag>${s.tag}</div><h1>${s.h}</h1>${s.b}</div><div class=mod data-m=${s.m}><span class=hint>drag to rotate</span></div></div>`:
+`<div class=tag>${s.tag}</div>${s.big?'':'<h2>'+s.h+'</h2>'}${s.m?`<div class=row><div class=txt>${s.b}</div><div class=mod data-m=${s.m}><span class=hint>drag to rotate</span></div></div>`:s.b}`;
+d.innerHTML=body+(k>0&&k<15?src():'');d.querySelectorAll('.a').forEach((e,j)=>e.style.setProperty('--i',j));st.appendChild(d)});
+const sl=[...document.querySelectorAll('.slide')];let i=-1,scenes={};
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center'}
+addEventListener('resize',fit);fit();
+const M=(c)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.28,roughness:.35,metalness:.1});
+const sp=(r,c)=>new THREE.Mesh(new THREE.SphereGeometry(r,24,24),M(c));
+const box=(w,h,d,c)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));
+const B={
+atom(g,old){const P=[[0,0,0],[1,0,.3],[-1,0,.3],[.5,.9,-.3],[-.5,.9,-.3],[.5,-.9,-.3],[-.5,-.9,-.3]];
+ P.forEach((p,k)=>{const n=sp(.55,old?0xff7a45:(k%2?0xff7a45:0x35b8ff));n.position.set(...p);g.add(n)});
+ const e=[];if(old){for(let k=0;k<3;k++){const q=sp(.22,0x7dffe0);g.add(q);e.push(q)}return t=>e.forEach((q,k)=>q.position.set(Math.sin(t*3+k*2)*1.4,Math.cos(t*2.4+k)*1.1,Math.sin(t*2+k*3)))}
+ [0,1,2].forEach(k=>{const r=new THREE.Mesh(new THREE.TorusGeometry(4.2,.02,6,80),M(0x3f8fd0));r.rotation.set(k*1.05,k*.6,0);g.add(r);
+ const q=sp(.28,0x7dffe0);g.add(q);e.push([q,k])});
+ return t=>e.forEach(([q,k])=>{const a=t*1.6+k*2.1,v=new THREE.Vector3(Math.cos(a)*4.2,Math.sin(a)*4.2,0);v.applyEuler(new THREE.Euler(k*1.05,k*.6,0));q.position.copy(v)})},
+exp(g){const X=[-9,-3,3,9],C=[0x1d6fd1,0x6b7a8f,0xf4f1e8,0x3a4a78];X.forEach((x,k)=>{const b=box(3,3.4,3,C[k]);b.position.x=x;g.add(b)});
+ const a=sp(.5,0x35c3ff),n=sp(.55,0xb8c4d6),ps=[0,1,2].map(()=>sp(.35,0xff7a45));g.add(a,n,...ps);n.material.transparent=true;n.material.opacity=.6;
+ return t=>{const p=(t%6)/6;a.visible=p<.3;n.visible=p>=.3&&p<.6;ps.forEach(q=>q.visible=p>=.6);
+ a.position.set(-9+6*p/.3,0,0);n.position.set(-3+6*(p-.3)/.3,0,0);ps.forEach((q,k)=>{const u=(p-.6)/.4;q.position.set(3+6*u,(k-1)*1.1*u,(k-1)*.6*u)})}},
+col(g){const R=[[2.2,1,.5,1],[-2.2,14,1.5,.133]],o=[];R.forEach(([y,m,r,f])=>{const nu=sp(.8,0x35b8ff),T=sp(r,m>1?0x9aa8bd:0xff7a45);g.add(nu,T);o.push([nu,T,y,f])});
+ return t=>{const p=(t%5)/5;o.forEach(([nu,T,y,f])=>{const u=p<.4?p/.4:(p-.4)/.6;if(p<.4){nu.position.set(-9+9*u,y,0);T.position.set(0,y,0)}else{nu.position.set(f>.5?0:-u*2,y,0);T.position.set(u*9*f*(f>.5?1:1.6),y,0)}})}}};
+Object.assign(B,{
+bomb(g){[[0,0,0],[.9,0,0],[-.9,0,0],[0,.9,0],[0,-.9,0],[0,0,.9],[0,0,-.9],[.6,.6,.6],[-.6,-.6,-.6]].forEach((p,k)=>{const n=sp(.5,k%2?0xff7a45:0x35b8ff);n.position.set(...p);g.add(n)});
+ const a=sp(.6,0x7dffe0),w=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshBasicMaterial({color:0x7fd6ff,wireframe:true,transparent:true}));g.add(a,w);
+ return t=>{const p=(t%5)/5,u=Math.max(0,(p-.3)/.7);a.visible=p<.3;a.position.set(-10+9*p/.3,Math.sin(p*20)*.3,0);w.scale.setScalar(.5+u*9);w.material.opacity=p<.3?0:1-u}},
+wax(g){const H=new THREE.Group();for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++){const s=sp(.45,0xff7a45);s.position.set(x*1.4-1.4,y*1.4-1.4,z*1.4-1.4);H.add(s)}H.position.x=1;g.add(H);
+ const I=[0,1,2].map(()=>sp(.35,0x9fb4d0)),O=[0,1,2].map(()=>sp(.35,0xffb48a));g.add(...I,...O);
+ return t=>{const p=(t%5)/5;I.forEach((q,k)=>{const u=p<.4?p/.4:1;q.visible=p<.4;q.position.set(-10+8*u,(k-1)*1.4,0)});O.forEach((q,k)=>{q.visible=p>=.4;const u=Math.max(0,(p-.4)/.6);q.position.set(1+9*u,(k-1)*1.4*(1+u),(k-1)*.8*u)})}},
+trail(g){const gh=new THREE.Mesh(new THREE.SphereGeometry(.8,16,12),new THREE.MeshBasicMaterial({color:0xb8c4d6,wireframe:true})),pr=sp(.6,0xff7a45),d=[];g.add(gh,pr);for(let k=0;k<14;k++){const q=sp(.22,0x7dffe0);q.material.transparent=true;g.add(q);d.push(q)}
+ return t=>{const p=(t%6)/6,x=-10+20*p;gh.position.set(x,2.5,0);pr.position.set(x,-2.5,0);d.forEach((q,k)=>{const xx=x-k*1.1;q.visible=xx>-10;q.position.set(xx,-2.5+Math.sin(k)*.3,0);q.material.opacity=1-k/14})}},
+cmp(g){const ph=sp(.4,0x7dffe0),n=sp(.9,0x35b8ff),P=[sp(.5,0xff7a45),sp(.5,0xff7a45)];P[0].position.y=2.5;P[1].position.y=-2.5;g.add(ph,n,...P);
+ return t=>{const p=(t%5)/5,u=p<.4?p/.4:1,v=Math.max(0,(p-.4)/.6);ph.visible=p<.4;ph.position.set(-10+10*u,2.5+Math.sin(u*25)*.6,0);n.position.set(-11.4+10*u,-2.5,0);P[0].position.x=v*11;P[1].position.x=v*8}},
+gam(g){const h=[5.5,9,4,4],C=[0xff8a4c,0xff4c6a,0x35c3ff,0x35c3ff],X=[-5.5,-2.5,2.5,5.5],b=h.map((v,k)=>{const m=box(2,1,2,C[k]);m.position.x=X[k];g.add(m);return m});g.position.y=-4;
+ return t=>{const u=Math.min(1,(t%8)/2.5);b.forEach((m,k)=>{m.scale.y=Math.max(.01,h[k]*u);m.position.y=m.scale.y/2})}},
+tl(g){const X=[-8,0,8],N=X.map((x,k)=>{const s=sp(k==2?1.3:.9,k==2?0xff7a45:0x35c3ff);s.position.x=x;g.add(s);return s}),r=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,16,8),M(0x3f8fd0));r.rotation.z=Math.PI/2;g.add(r);const q=sp(.4,0x7dffe0);g.add(q);
+ return t=>{const x=-8+16*((t%6)/6);q.position.set(x,Math.sin(t*6)*.5,0);N.forEach((s,k)=>s.scale.setScalar(1+Math.max(0,1-Math.abs(x-X[k])/3)*.6))}},
+chain(g){const U=(x,y)=>{const s=sp(1.2,0x8a6cff);s.position.set(x,y,0);g.add(s);return s},nA=U(-4,0),nB=U(1,3),nC=U(1,-3),n=[0,1,2,3,4,5,6].map(()=>sp(.35,0x7dffe0));g.add(...n);
+ const mv=(q,a,b,u)=>{q.visible=u>0&&u<1;q.position.set(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,0)};
+ return t=>{const p=(t%7)/7,s=(a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
+ mv(n[0],[-11,0],[-4,0],s(0,.25));mv(n[1],[-4,0],[1,3],s(.3,.5));mv(n[2],[-4,0],[1,-3],s(.3,.5));
+ mv(n[3],[1,3],[9,6],s(.55,.85));mv(n[4],[1,3],[9,1],s(.55,.85));mv(n[5],[1,-3],[9,-1],s(.55,.85));mv(n[6],[1,-3],[9,-6],s(.55,.85));
+ [[nA,.25],[nB,.5],[nC,.5]].forEach(([m,a])=>{const f=p>a&&p<a+.15,c=f?0xffd166:0x8a6cff;m.material.color.setHex(c);m.material.emissive.setHex(c);m.scale.setScalar(f?1.5:1)})}},
+refs(g){const c=[0x35c3ff,0xff8a4c,0x7dffe0,0x8a6cff,0xffd166,0xff6b9a].map(col=>{const b=box(2.6,3.4,.25,col);g.add(b);return b});
+ return t=>c.forEach((b,k)=>{const a=t*.5+k*Math.PI/3;b.position.set(Math.cos(a)*5,Math.sin(t*1.5+k)*.6,Math.sin(a)*5);b.rotation.y=-a+Math.PI/2})}
+});
+function mk(el){const k=el.dataset.m,w=el.clientWidth,h=el.clientHeight;const r=new THREE.WebGLRenderer({canvas:Object.assign(document.createElement('canvas')),alpha:true,antialias:true});r.setSize(w,h);r.setPixelRatio(Math.min(devicePixelRatio,2));el.prepend(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,w/h,.1,100);cam.position.z=({atom:13,old:13,exp:27,col:25,wax:26,bomb:20,trail:24,cmp:24,gam:20,tl:26,chain:28,refs:17}[k]||20);
+ sc.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(5,8,10);sc.add(dl);
+ const g=new THREE.Group();sc.add(g);const up=B[k=='old'?'atom':k](g,k=='old');g.rotation.x=k=='exp'?.35:.2;
+ let drag=0,lx,ly;el.onpointerdown=e=>{drag=1;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)};
+ el.onpointerup=()=>drag=0;el.onpointermove=e=>{if(drag){g.rotation.y+=(e.clientX-lx)*.012;g.rotation.x+=(e.clientY-ly)*.012;lx=e.clientX;ly=e.clientY}};
+ return{tick(t){up(t);if(!drag&&!['col','cmp','trail','chain','tl','gam','wax','bomb'].includes(k))g.rotation.y+=.004;r.render(sc,cam)}}}
+function go(n,d){if(n<0||n>=sl.length||n==i)return;d=d||(n>i?1:-1);st.style.setProperty('--d',d);
+ const old=sl[i];if(old){old.classList.remove('active');old.classList.add('leave');setTimeout(()=>old.classList.remove('leave'),600)}
+ i=n;const s=sl[i];s.classList.add('active');s.querySelectorAll('.mod').forEach(m=>{const id=m.dataset.m+i;if(!scenes[id])scenes[id]=mk(m)});
+ document.getElementById('bar').style.width=(i+1)/sl.length*100+'%';document.getElementById('ct').textContent=(i+1)+' / '+sl.length;location.hash='s'+(i+1)}
+const T0=performance.now();(function loop(){const t=(performance.now()-T0)/1000;sl[i]&&sl[i].querySelectorAll('.mod').forEach(m=>scenes[m.dataset.m+i]?.tick(t));requestAnimationFrame(loop)})();
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1,1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1,-1);if(e.key=='f')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
+let tx;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(i+(d<0?1:-1),d<0?1:-1)});
+const h=parseInt((location.hash||'').slice(2));go(h>0&&h<=sl.length?h-1:0,1);
+</script></body></html>
